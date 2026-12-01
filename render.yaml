@@ -1,0 +1,33 @@
+# Render Blueprint for the DesignForge API (backend/Dockerfile).
+# The frontend deploys separately on Vercel (frontend/vercel.json).
+services:
+  - type: web
+    name: designforge-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      # Vercel and Render are different sites, so the session cookie must be SameSite=None.
+      - key: COOKIE_SAMESITE
+        value: none
+      - key: CORS_ORIGINS
+        sync: false # e.g. https://designforge.vercel.app
+      - key: PUBLIC_BASE_URL
+        sync: false # this service's URL, e.g. https://designforge-api.onrender.com
+      - key: DATABASE_URL
+        value: sqlite:////srv/data/designforge.db
+      - key: UPLOAD_DIR
+        value: /srv/data/uploads
+      - key: GEMINI_API_KEY
+        sync: false
+    disk:
+      name: designforge-data
+      mountPath: /srv/data
+      sizeGB: 1

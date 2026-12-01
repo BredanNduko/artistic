@@ -170,12 +170,6 @@ export const useEditorStore = create<EditorStore>((set, get) => {
     });
   };
 
-  /** Update the document without touching history (used during a gesture). */
-  const applyLive = (producer: (doc: DesignDocument) => DesignDocument) => {
-    const next = producer(get().document);
-    set({ document: next, dirty: true });
-  };
-
   const pruneSelection = (ids: string[], doc: DesignDocument) =>
     ids.filter((id) => Boolean(findElement(doc.elements, id)));
 

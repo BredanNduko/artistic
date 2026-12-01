@@ -283,6 +283,19 @@ PUBLIC_BASE_URL=https://your-api.example.com
 
 Add `COOKIE_SAMESITE=none` when the frontend and API are on different sites.
 
+### Vercel (frontend) + Render (API)
+
+1. **API on Render.** New → Blueprint → pick this repo. `render.yaml` builds `backend/Dockerfile`,
+   attaches a 1 GB disk at `/srv/data` for SQLite and uploads, generates `SECRET_KEY`, and sets the
+   production cookie flags. Fill in `CORS_ORIGINS` (your Vercel URL), `PUBLIC_BASE_URL` (the Render
+   URL) and, for AI, `GEMINI_API_KEY`.
+2. **Frontend on Vercel.** Import the repo, set **Root Directory** to `frontend`, and add
+   `VITE_API_BASE_URL=https://<your-api>.onrender.com`. `frontend/vercel.json` makes deep links such
+   as `/editor/…` survive a refresh and caches hashed assets for a year.
+
+Without `VITE_API_BASE_URL` the Vercel build still works as a fully offline demo backed by
+`localStorage`.
+
 Scale-out needs three changes: Postgres (`DATABASE_URL`), object storage (three methods in
 `app/storage.py`), and Redis for the rate limiter. As written it is single-instance by design —
 SQLite wants one writer and the rate limiter is in memory.

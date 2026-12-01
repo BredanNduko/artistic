@@ -28,6 +28,7 @@ import {
 import { Field, NumberInput, Segmented } from '@/components/ui/segmented';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { EXPORT_PRESETS, aiService, exportService, type ExportFormat } from '@/services';
+import { pdfPageSize, pdfRenderScale } from '@/services/exportService';
 import { FORMATS, FORMAT_GROUPS } from '@/data/formats';
 import { parseDesignJSON, serializeToJSON, validateSerializedDesign } from '@/engine';
 import { useEditorStore, useUIStore } from '@/stores';
@@ -60,22 +61,28 @@ function ExportDialog({ open, onClose }: { open: boolean; onClose: () => void })
   const [transparent, setTransparent] = useState(false);
   const [busy, setBusy] = useState(false);
 
-  const scale = EXPORT_PRESETS.find((p) => p.id === preset)?.scale ?? 1;
+  const presetScale = EXPORT_PRESETS.find((p) => p.id === preset)?.scale ?? 1;
   const isPdf = format === 'pdf';
+  // For PDF, "Standard" means automatic: print formats stay at their DPI, screen formats render at 2×.
+  const scale = isPdf ? pdfRenderScale(document, preset === 'standard' ? undefined : presetScale) : presetScale;
+  const page = useMemo(() => pdfPageSize(document), [document]);
 
   const run = async () => {
-    if (isPdf) return;
     setBusy(true);
     try {
       const options = { format, scale, transparent, quality: 0.92 };
       const result =
         format === 'png'
           ? await exportService.exportPNG(document, options)
-          : await exportService.exportJPG(document, options);
+          : format === 'jpg'
+            ? await exportService.exportJPG(document, options)
+            : await exportService.exportPDF(document, options);
       downloadBlob(result.blob, result.filename);
       pushToast({
         title: `${format.toUpperCase()} exported`,
-        description: `${result.width} × ${result.height} · ${formatBytes(result.size)}`,
+        description: isPdf
+          ? `${page.widthMm} × ${page.heightMm} mm page · ${formatBytes(result.size)}`
+          : `${result.width} × ${result.height} · ${formatBytes(result.size)}`,
         variant: 'success',
       });
       onClose();
@@ -113,77 +120,72 @@ function ExportDialog({ open, onClose }: { open: boolean; onClose: () => void })
             />
           </Field>
 
-          {isPdf ? (
-            <div className="flex flex-col gap-2 rounded-lg border border-line bg-surface-2 p-3">
-              <div className="flex items-center gap-2">
-                <Badge variant="warning">Coming soon</Badge>
-              </div>
-              <p className="text-[11px] leading-relaxed text-ink-soft">
-                PDF export needs a vector page pipeline (for example pdf-lib, or a server-side
-                renderer) and is not wired up in this version. The{' '}
-                <code className="font-mono text-[10px]">exportPDF</code> method exists on the export
-                service and throws a <code className="font-mono text-[10px]">NotImplementedError</code>
-                , so the interface is ready — only the implementation is missing.
-              </p>
-              <p className="text-[11px] leading-relaxed text-ink-muted">
-                Workaround: export PNG at 2× or 3× and place it in a document. That is a real,
-                working path today.
-              </p>
-            </div>
-          ) : (
-            <>
-              <Field label="Resolution">
-                <Select value={preset} onValueChange={setPreset}>
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {EXPORT_PRESETS.map((option) => (
-                      <SelectItem key={option.id} value={option.id}>
-                        {option.label} — {option.hint}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </Field>
+          <>
+            <Field label="Resolution">
+              <Select value={preset} onValueChange={setPreset}>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {EXPORT_PRESETS.map((option) => (
+                    <SelectItem key={option.id} value={option.id}>
+                      {option.label} — {option.hint}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </Field>
 
-              {format === 'png' && (
-                <label className="flex items-center gap-2 text-xs text-ink-soft">
-                  <input
-                    type="checkbox"
-                    checked={transparent}
-                    onChange={(event) => setTransparent(event.target.checked)}
-                    className="size-3.5 accent-[var(--brand)]"
-                  />
-                  Transparent background (PNG only)
-                </label>
+            {format === 'png' && (
+              <label className="flex items-center gap-2 text-xs text-ink-soft">
+                <input
+                  type="checkbox"
+                  checked={transparent}
+                  onChange={(event) => setTransparent(event.target.checked)}
+                  className="size-3.5 accent-[var(--brand)]"
+                />
+                Transparent background (PNG only)
+              </label>
+            )}
+
+            <div className="rounded-lg border border-line bg-surface-2 p-3 text-[11px] text-ink-soft">
+              {isPdf && (
+                <div className="mb-1 flex justify-between">
+                  <span>Page size</span>
+                  <span className="font-mono text-ink">
+                    {page.widthMm} × {page.heightMm} mm
+                  </span>
+                </div>
               )}
-
-              <div className="rounded-lg border border-line bg-surface-2 p-3 text-[11px] text-ink-soft">
-                <div className="flex justify-between">
-                  <span>Output size</span>
-                  <span className="font-mono text-ink">
-                    {Math.round(document.width * scale)} × {Math.round(document.height * scale)}
-                  </span>
-                </div>
-                <div className="mt-1 flex justify-between">
-                  <span>Estimated</span>
-                  <span className="font-mono text-ink">
-                    ~{formatBytes(document.width * document.height * scale * scale * 0.35)}
-                  </span>
-                </div>
+              <div className="flex justify-between">
+                <span>{isPdf ? 'Image resolution' : 'Output size'}</span>
+                <span className="font-mono text-ink">
+                  {Math.round(document.width * scale)} × {Math.round(document.height * scale)}
+                </span>
               </div>
-            </>
-          )}
+              <div className="mt-1 flex justify-between">
+                <span>Estimated</span>
+                <span className="font-mono text-ink">
+                  ~{formatBytes(document.width * document.height * scale * scale * 0.35)}
+                </span>
+              </div>
+              {isPdf && (
+                <p className="mt-2 leading-relaxed text-ink-muted">
+                  The page holds your design rendered at {Math.round(page.dpi * scale)} DPI,
+                  exactly as the canvas shows it. Text is not selectable in the PDF.
+                </p>
+              )}
+            </div>
+          </>
         </div>
 
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>
             Cancel
           </Button>
-          <Button onClick={() => void run()} disabled={busy || isPdf}>
+          <Button onClick={() => void run()} disabled={busy}>
             {busy ? <Loader2 className="animate-spin" /> : <Download />}
-            {isPdf ? 'Not available yet' : `Export ${format.toUpperCase()}`}
+            {`Export ${format.toUpperCase()}`}
           </Button>
         </DialogFooter>
       </DialogContent>

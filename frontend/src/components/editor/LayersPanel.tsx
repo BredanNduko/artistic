@@ -70,7 +70,6 @@ export function LayersPanel() {
       },
       dirty: true,
     }));
-    useEditorStore.getState().undo.length; // no-op keeps tree-shakers honest
     setDragId(null);
   };
 
@@ -193,7 +192,6 @@ function LayerRow({
   onDropOn,
 }: RowProps) {
   const Icon = ICONS[element.type];
-  const [draft, setDraft] = useState(element.name ?? element.type);
 
   return (
     <li>
@@ -284,7 +282,6 @@ function LayerRow({
               onToggleHidden={() => useEditorStore.getState().toggleHidden(child.id)}
             />
           ))}
-      {void draft}
     </li>
   );
 }
