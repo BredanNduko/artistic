@@ -194,13 +194,13 @@ export default function TemplatesPage() {
           <Badge variant="muted">Planned</Badge>
         </div>
         <p className="mt-2 max-w-3xl text-[12px] leading-relaxed text-ink-soft">
-          The engine already supports every format in the registry, so the following are content
-          additions rather than architectural changes: flyers, business cards, certificates,
-          invitations, brochures, presentation decks, logo marks, advertisements and animated designs.
-          Templates are data — adding a category means adding documents, not rewriting the app.
+          Flyers, business cards, certificates, invitations, presentation slides, adverts and
+          thumbnails are now in the library. Still to come: multi-page brochures and decks, logo
+          marks and animated designs. Templates are data — adding a category means adding
+          documents, not rewriting the app.
         </p>
         <div className="mt-3 flex flex-wrap gap-1.5">
-          {['Flyers', 'Business cards', 'Certificates', 'Invitations', 'Brochures', 'Presentations', 'Logos', 'Adverts', 'Thumbnails', 'Animated designs'].map(
+          {['Brochures', 'Multi-slide decks', 'Logos', 'Animated designs'].map(
             (label) => (
               <Badge key={label} variant="outline">
                 {label}

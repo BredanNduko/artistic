@@ -1,7 +1,7 @@
 /**
  * Sample template library.
  *
- * Twelve original designs, each a real structured `DesignDocument` — not a
+ * Eighteen original designs, each a real structured `DesignDocument` — not a
  * flattened image. They exist to prove the core architectural claim: a design
  * is data, and any element of it can be edited, restyled or handed to an AI.
  *
@@ -691,6 +691,298 @@ const techThumbnail = doc(
 
 /* ================================================================== */
 
+/* ================================================================== */
+/* 13. Flyer A5 — Community clean-up                                   */
+/* ================================================================== */
+
+const flyerCleanUp = doc(
+  'flyer-clean-shores',
+  'Clean Shores Day — A5 Flyer',
+  1748,
+  2480,
+  '#f0fdf4',
+  [
+    I(topography({ width: 1748, height: 2480, colors: ['#f0fdf4', '#bbf7d0', '#86efac'], seed: 21 }), {
+      name: 'Contour texture', x: 0, y: 0, width: 1748, height: 2480, fit: 'fill', opacity: 0.55, locked: true,
+      alt: 'Soft contour-line texture',
+    }),
+    S({ name: 'Header band', shape: 'rect', x: 0, y: 0, width: 1748, height: 150, fill: '#14532d' }),
+    T('KISUMU YOUTH ENVIRONMENT NETWORK', {
+      x: 120, y: 0, width: 1508, height: 150, fontSize: 40, fontFamily: 'Montserrat', fontWeight: 700,
+      color: '#bbf7d0', letterSpacing: 8, align: 'center', verticalAlign: 'middle',
+    }),
+    T('VOLUNTEERS WANTED', {
+      x: 140, y: 300, width: 1468, height: 70, fontSize: 52, fontFamily: 'Inter', fontWeight: 700,
+      color: '#16a34a', letterSpacing: 10,
+    }),
+    T('Clean\nShores\nDay', {
+      x: 130, y: 390, width: 1500, height: 900, fontSize: 300, fontFamily: 'Archivo Black', fontWeight: 400,
+      color: '#14532d', lineHeight: 0.95, letterSpacing: -6,
+    }),
+    S({ name: 'Accent bar', shape: 'rect', x: 140, y: 1330, width: 220, height: 14, fill: '#16a34a' }),
+    T('Join us for a morning of picking up plastic along the lakeshore. Gloves, bags and breakfast are on us — just bring your energy and a friend.', {
+      x: 140, y: 1390, width: 1300, height: 300, fontSize: 56, fontFamily: 'Inter', fontWeight: 400,
+      color: '#1f2937', lineHeight: 1.45,
+    }),
+    S({ name: 'Info card', shape: 'roundRect', x: 140, y: 1760, width: 1468, height: 440, cornerRadius: 40, fill: '#14532d' }),
+    T('WHEN', {
+      x: 220, y: 1830, width: 600, height: 50, fontSize: 36, fontFamily: 'IBM Plex Mono', fontWeight: 500,
+      color: '#86efac', letterSpacing: 6,
+    }),
+    T('Saturday 14 March\n7:00 – 11:00 AM', {
+      x: 220, y: 1890, width: 640, height: 200, fontSize: 64, fontFamily: 'Montserrat', fontWeight: 700,
+      color: '#ffffff', lineHeight: 1.3,
+    }),
+    S({ name: 'Card divider', shape: 'rect', x: 900, y: 1840, width: 4, height: 280, fill: '#22c55e', opacity: 0.6 }),
+    T('WHERE', {
+      x: 960, y: 1830, width: 600, height: 50, fontSize: 36, fontFamily: 'IBM Plex Mono', fontWeight: 500,
+      color: '#86efac', letterSpacing: 6,
+    }),
+    T('Dunga Beach\nKisumu', {
+      x: 960, y: 1890, width: 600, height: 200, fontSize: 64, fontFamily: 'Montserrat', fontWeight: 700,
+      color: '#ffffff', lineHeight: 1.3,
+    }),
+    T('Register: 0712 345 678  ·  #CleanShoresKE', {
+      x: 140, y: 2290, width: 1468, height: 70, fontSize: 44, fontFamily: 'Inter', fontWeight: 600,
+      color: '#14532d', align: 'center',
+    }),
+  ],
+  { category: 'flyers', format: 'flyer-a5', tags: ['flyer', 'a5', 'print', 'environment', 'volunteer', 'green'], description: 'Print-ready A5 volunteer flyer with a heavy headline and a two-column info card.' },
+);
+
+/* ================================================================== */
+/* 14. Business card                                                   */
+/* ================================================================== */
+
+const businessCardStudio = doc(
+  'card-amani-studio',
+  'Amani Studio — Business Card',
+  1050,
+  600,
+  '#0f172a',
+  [
+    S({ name: 'Accent block', shape: 'rect', x: 0, y: 0, width: 300, height: 600, fill: '#f59e0b' }),
+    S({ name: 'Monogram disc', shape: 'ellipse', x: 70, y: 220, width: 160, height: 160, fill: '#0f172a' }),
+    T('A', {
+      x: 70, y: 220, width: 160, height: 160, fontSize: 92, fontFamily: 'DM Serif Display', fontWeight: 400,
+      color: '#f59e0b', align: 'center', verticalAlign: 'middle',
+    }),
+    T('Wanjiku Otieno', {
+      x: 360, y: 90, width: 640, height: 70, fontSize: 52, fontFamily: 'DM Serif Display', fontWeight: 400,
+      color: '#ffffff',
+    }),
+    T('CREATIVE DIRECTOR', {
+      x: 360, y: 165, width: 640, height: 36, fontSize: 22, fontFamily: 'Inter', fontWeight: 600,
+      color: '#f59e0b', letterSpacing: 6,
+    }),
+    S({ name: 'Rule', shape: 'rect', x: 360, y: 235, width: 90, height: 3, fill: '#f59e0b' }),
+    T('+254 712 345 678\nwanjiku@amanistudio.co.ke\namanistudio.co.ke\nKimathi Street, Nairobi', {
+      x: 360, y: 275, width: 640, height: 220, fontSize: 26, fontFamily: 'Inter', fontWeight: 400,
+      color: '#cbd5e1', lineHeight: 1.65,
+    }),
+    T('AMANI STUDIO', {
+      x: 360, y: 520, width: 640, height: 40, fontSize: 18, fontFamily: 'IBM Plex Mono', fontWeight: 500,
+      color: '#64748b', letterSpacing: 8,
+    }),
+  ],
+  { category: 'business-cards', format: 'business-card', tags: ['business card', 'print', 'contact', 'dark', 'amber'], description: 'Dark 89 × 51 mm card with an amber monogram block and clear contact stack.' },
+);
+
+/* ================================================================== */
+/* 15. Certificate — A4 landscape                                      */
+/* ================================================================== */
+
+const certificateCompletion = doc(
+  'certificate-completion',
+  'Certificate of Completion',
+  3508,
+  2480,
+  '#fffdf7',
+  [
+    I(gradientMesh({ width: 3508, height: 2480, colors: ['#fffdf7', '#fef3c7', '#fde68a'], seed: 9, opacity: 0.35 }), {
+      name: 'Paper wash', x: 0, y: 0, width: 3508, height: 2480, fit: 'fill', opacity: 0.5, locked: true,
+      alt: 'Warm paper wash',
+    }),
+    S({ name: 'Outer frame', shape: 'rect', x: 110, y: 110, width: 3288, height: 2260, fill: 'rgba(0,0,0,0)', stroke: { color: '#92400e', width: 14 } }),
+    S({ name: 'Inner frame', shape: 'rect', x: 160, y: 160, width: 3188, height: 2160, fill: 'rgba(0,0,0,0)', stroke: { color: '#b45309', width: 4 } }),
+    T('CERTIFICATE', {
+      x: 254, y: 330, width: 3000, height: 200, fontSize: 170, fontFamily: 'Cormorant Garamond', fontWeight: 700,
+      color: '#78350f', align: 'center', letterSpacing: 40,
+    }),
+    T('OF COMPLETION', {
+      x: 254, y: 540, width: 3000, height: 90, fontSize: 70, fontFamily: 'Lora', fontWeight: 500,
+      color: '#b45309', align: 'center', letterSpacing: 24,
+    }),
+    T('This certificate is proudly presented to', {
+      x: 254, y: 780, width: 3000, height: 90, fontSize: 64, fontFamily: 'Lora', fontWeight: 400,
+      color: '#57534e', align: 'center', fontStyle: 'italic',
+    }),
+    T('Brian Ochieng', {
+      x: 254, y: 900, width: 3000, height: 300, fontSize: 250, fontFamily: 'Caveat', fontWeight: 700,
+      color: '#1c1917', align: 'center',
+    }),
+    S({ name: 'Name rule', shape: 'rect', x: 1054, y: 1220, width: 1400, height: 5, fill: '#b45309' }),
+    T('for successfully completing the 12-week Full-Stack Web Development programme,\nincluding the capstone project and all assessed coursework.', {
+      x: 454, y: 1290, width: 2600, height: 220, fontSize: 64, fontFamily: 'Lora', fontWeight: 400,
+      color: '#44403c', align: 'center', lineHeight: 1.5,
+    }),
+    S({ name: 'Seal', shape: 'star', x: 1604, y: 1640, width: 300, height: 300, points: 16, innerRadiusRatio: 0.82, fill: '#b45309' }),
+    S({ name: 'Seal centre', shape: 'ellipse', x: 1664, y: 1700, width: 180, height: 180, fill: '#fef3c7' }),
+    T('2026', {
+      x: 1664, y: 1700, width: 180, height: 180, fontSize: 54, fontFamily: 'Cormorant Garamond', fontWeight: 700,
+      color: '#78350f', align: 'center', verticalAlign: 'middle',
+    }),
+    S({ name: 'Signature line 1', shape: 'rect', x: 454, y: 1980, width: 900, height: 4, fill: '#57534e' }),
+    T('Programme Director', {
+      x: 454, y: 2010, width: 900, height: 80, fontSize: 52, fontFamily: 'Lora', fontWeight: 500,
+      color: '#57534e', align: 'center',
+    }),
+    S({ name: 'Signature line 2', shape: 'rect', x: 2154, y: 1980, width: 900, height: 4, fill: '#57534e' }),
+    T('4 December 2026', {
+      x: 2154, y: 2010, width: 900, height: 80, fontSize: 52, fontFamily: 'Lora', fontWeight: 500,
+      color: '#57534e', align: 'center',
+    }),
+  ],
+  { category: 'certificates', format: 'certificate', tags: ['certificate', 'award', 'completion', 'print', 'a4', 'landscape'], description: 'A4 landscape completion certificate with a double frame, script name and seal.' },
+);
+
+/* ================================================================== */
+/* 16. Presentation — title slide                                      */
+/* ================================================================== */
+
+const presentationTitle = doc(
+  'presentation-quarterly',
+  'Quarterly Review — Title Slide',
+  1920,
+  1080,
+  '#ffffff',
+  [
+    I(diagonalStripes({ width: 760, height: 1080, colors: ['#1e3a8a', '#2563eb', '#3b82f6'], seed: 3 }), {
+      name: 'Stripe panel', x: 1160, y: 0, width: 760, height: 1080, fit: 'fill', locked: true,
+      alt: 'Blue diagonal stripe panel',
+    }),
+    S({ name: 'Panel tint', shape: 'rect', x: 1160, y: 0, width: 760, height: 1080, fill: '#1e3a8a', opacity: 0.35 }),
+    T('NAIROBI OFFICE  ·  Q4 2026', {
+      x: 140, y: 170, width: 900, height: 40, fontSize: 26, fontFamily: 'IBM Plex Mono', fontWeight: 500,
+      color: '#2563eb', letterSpacing: 5,
+    }),
+    T('Quarterly\nReview', {
+      x: 130, y: 250, width: 980, height: 360, fontSize: 168, fontFamily: 'Space Grotesk', fontWeight: 700,
+      color: '#0f172a', lineHeight: 1.0, letterSpacing: -4,
+    }),
+    S({ name: 'Accent', shape: 'rect', x: 140, y: 650, width: 120, height: 8, fill: '#2563eb' }),
+    T('Results, lessons and priorities for the next three months.', {
+      x: 140, y: 700, width: 900, height: 120, fontSize: 40, fontFamily: 'Inter', fontWeight: 400,
+      color: '#475569', lineHeight: 1.4,
+    }),
+    T('Presented by Achieng Mwangi, Head of Operations', {
+      x: 140, y: 920, width: 980, height: 40, fontSize: 26, fontFamily: 'Inter', fontWeight: 600,
+      color: '#0f172a',
+    }),
+    T('01', {
+      x: 1260, y: 820, width: 560, height: 200, fontSize: 180, fontFamily: 'Space Grotesk', fontWeight: 700,
+      color: '#ffffff', align: 'right', opacity: 0.9,
+    }),
+  ],
+  { category: 'presentations', format: 'presentation-16-9', tags: ['presentation', 'slide', 'title', 'business', 'blue'], description: 'Clean 16:9 title slide with a striped side panel and a large slide number.' },
+);
+
+/* ================================================================== */
+/* 17. Invitation — graduation party                                   */
+/* ================================================================== */
+
+const invitationGraduation = doc(
+  'invitation-graduation',
+  'Graduation Party Invitation',
+  1748,
+  2480,
+  '#1e1b4b',
+  [
+    I(sunburst({ width: 1748, height: 2480, colors: ['#1e1b4b', '#4c1d95', '#a855f7', '#facc15'], seed: 17 }), {
+      name: 'Sunburst', x: 0, y: 0, width: 1748, height: 2480, fit: 'fill', opacity: 0.7, locked: true,
+      alt: 'Purple and gold sunburst',
+    }),
+    S({ name: 'Card', shape: 'roundRect', x: 160, y: 260, width: 1428, height: 1960, cornerRadius: 60, fill: '#ffffff', opacity: 0.97 }),
+    S({ name: 'Cap base', shape: 'roundRect', x: 799, y: 430, width: 150, height: 80, cornerRadius: 14, fill: '#312e81' }),
+    S({ name: 'Cap board', shape: 'diamond', x: 714, y: 350, width: 320, height: 130, fill: '#1e1b4b' }),
+    S({ name: 'Tassel cord', shape: 'rect', x: 1012, y: 415, width: 6, height: 105, fill: '#facc15' }),
+    S({ name: 'Tassel end', shape: 'ellipse', x: 1001, y: 510, width: 28, height: 40, fill: '#facc15' }),
+    T("YOU'RE INVITED TO CELEBRATE", {
+      x: 220, y: 600, width: 1308, height: 60, fontSize: 44, fontFamily: 'Montserrat', fontWeight: 700,
+      color: '#7c3aed', align: 'center', letterSpacing: 8,
+    }),
+    T('Faith Akinyi', {
+      x: 220, y: 700, width: 1308, height: 260, fontSize: 200, fontFamily: 'Playfair Display', fontWeight: 800,
+      color: '#1e1b4b', align: 'center', lineHeight: 1.0,
+    }),
+    T('Class of 2026  ·  BSc Computer Science', {
+      x: 220, y: 980, width: 1308, height: 70, fontSize: 52, fontFamily: 'Lora', fontWeight: 500,
+      color: '#4c1d95', align: 'center', fontStyle: 'italic',
+    }),
+    S({ name: 'Divider', shape: 'rect', x: 724, y: 1110, width: 300, height: 6, fill: '#facc15' }),
+    T('Saturday 19 December\nfrom 2:00 PM', {
+      x: 220, y: 1180, width: 1308, height: 220, fontSize: 80, fontFamily: 'Montserrat', fontWeight: 700,
+      color: '#1e1b4b', align: 'center', lineHeight: 1.3,
+    }),
+    T('The Akinyi Family Home\nMilimani Estate, Kisumu', {
+      x: 220, y: 1460, width: 1308, height: 180, fontSize: 56, fontFamily: 'Inter', fontWeight: 400,
+      color: '#4b5563', align: 'center', lineHeight: 1.45,
+    }),
+    S({ name: 'RSVP pill', shape: 'roundRect', x: 474, y: 1760, width: 800, height: 130, cornerRadius: 65, fill: '#7c3aed' }),
+    T('RSVP  0723 456 789', {
+      x: 474, y: 1760, width: 800, height: 130, fontSize: 52, fontFamily: 'Montserrat', fontWeight: 700,
+      color: '#ffffff', align: 'center', verticalAlign: 'middle', letterSpacing: 3,
+    }),
+    T('Food, music and good company', {
+      x: 220, y: 1960, width: 1308, height: 90, fontSize: 68, fontFamily: 'Caveat', fontWeight: 700,
+      color: '#7c3aed', align: 'center',
+    }),
+  ],
+  { category: 'invitations', format: 'flyer-a5', tags: ['invitation', 'graduation', 'party', 'purple', 'gold', 'a5'], description: 'A5 graduation party invitation on a sunburst backdrop with a centred card.' },
+);
+
+/* ================================================================== */
+/* 18. Advert — hiring post                                            */
+/* ================================================================== */
+
+const advertHiring = doc(
+  'advert-were-hiring',
+  "We're Hiring — LinkedIn Post",
+  1200,
+  1200,
+  '#fff7ed',
+  [
+    S({ name: 'Big circle', shape: 'ellipse', x: 620, y: -180, width: 760, height: 760, fill: '#fb923c', opacity: 0.9 }),
+    S({ name: 'Small circle', shape: 'ellipse', x: 960, y: 520, width: 180, height: 180, fill: '#9a3412' }),
+    T("WE'RE", {
+      x: 90, y: 150, width: 700, height: 140, fontSize: 130, fontFamily: 'Bebas Neue', fontWeight: 400,
+      color: '#9a3412', letterSpacing: 4,
+    }),
+    T('HIRING', {
+      x: 84, y: 270, width: 900, height: 280, fontSize: 290, fontFamily: 'Bebas Neue', fontWeight: 400,
+      color: '#1c1917', lineHeight: 0.9,
+    }),
+    T('Junior Frontend Developer', {
+      x: 90, y: 590, width: 820, height: 70, fontSize: 54, fontFamily: 'Poppins', fontWeight: 700,
+      color: '#1c1917',
+    }),
+    T('React · TypeScript · Tailwind\nHybrid — Nairobi  ·  Full time', {
+      x: 90, y: 670, width: 820, height: 120, fontSize: 36, fontFamily: 'Poppins', fontWeight: 400,
+      color: '#57534e', lineHeight: 1.5,
+    }),
+    S({ name: 'Apply button', shape: 'roundRect', x: 90, y: 880, width: 460, height: 110, cornerRadius: 55, fill: '#ea580c' }),
+    T('Apply by 31 Jan', {
+      x: 90, y: 880, width: 460, height: 110, fontSize: 40, fontFamily: 'Poppins', fontWeight: 700,
+      color: '#ffffff', align: 'center', verticalAlign: 'middle',
+    }),
+    T('careers.sunbirdtech.co.ke', {
+      x: 90, y: 1060, width: 900, height: 50, fontSize: 32, fontFamily: 'IBM Plex Mono', fontWeight: 500,
+      color: '#9a3412',
+    }),
+  ],
+  { category: 'marketing', format: 'linkedin-post', tags: ['advert', 'hiring', 'jobs', 'linkedin', 'orange'], description: 'Bold square hiring advert with a condensed headline and a clear apply button.' },
+);
+
 export const TEMPLATES: DesignTemplate[] = [
   { ...churchRoot, id: 'church-the-root', name: 'The Root — Youth Night', description: 'Bold blue and gold youth event poster with a strong display headline.', category: 'church', format: 'instagram-post', tags: ['church', 'youth', 'event'], featured: true, document: churchRoot },
   { ...eventsSummerSound, id: 'events-summer-sound', name: 'Summer Sound Festival', description: 'High-energy festival poster with a condensed display stack.', category: 'events', format: 'instagram-post', tags: ['events', 'festival', 'music'], featured: true, document: eventsSummerSound },
@@ -704,6 +996,12 @@ export const TEMPLATES: DesignTemplate[] = [
   { ...marketingSale, id: 'marketing-launch-sale', name: 'Launch Sale — 40% Off', description: 'Loud promotional poster built around one oversized number.', category: 'marketing', format: 'instagram-post', tags: ['marketing', 'sale', 'bold'], document: marketingSale },
   { ...realEstateOpenHouse, id: 'real-estate-open-house', name: 'Open House — Harbour View', description: 'Landscape listing card with a dark information panel.', category: 'real-estate', format: 'facebook-post', tags: ['real-estate', 'listing', 'premium'], document: realEstateOpenHouse },
   { ...techThumbnail, id: 'tech-devtools-thumbnail', name: 'DevTools Launch — Thumbnail', description: 'High-contrast thumbnail with a play badge.', category: 'technology', format: 'youtube-thumbnail', tags: ['technology', 'thumbnail', 'video'], document: techThumbnail },
+  { ...flyerCleanUp, id: 'flyer-clean-shores', name: 'Clean Shores Day — A5 Flyer', description: 'Print-ready A5 volunteer flyer with a two-column info card.', category: 'flyers', format: 'flyer-a5', tags: ['flyer', 'a5', 'print', 'volunteer'], document: flyerCleanUp },
+  { ...businessCardStudio, id: 'card-amani-studio', name: 'Amani Studio — Business Card', description: 'Dark business card with an amber monogram block.', category: 'business-cards', format: 'business-card', tags: ['business card', 'print', 'contact'], document: businessCardStudio },
+  { ...certificateCompletion, id: 'certificate-completion', name: 'Certificate of Completion', description: 'A4 landscape certificate with a double frame and seal.', category: 'certificates', format: 'certificate', tags: ['certificate', 'award', 'print'], featured: true, document: certificateCompletion },
+  { ...presentationTitle, id: 'presentation-quarterly', name: 'Quarterly Review — Title Slide', description: 'Clean 16:9 title slide with a striped side panel.', category: 'presentations', format: 'presentation-16-9', tags: ['presentation', 'slide', 'business'], document: presentationTitle },
+  { ...invitationGraduation, id: 'invitation-graduation', name: 'Graduation Party Invitation', description: 'A5 graduation invitation on a sunburst backdrop.', category: 'invitations', format: 'flyer-a5', tags: ['invitation', 'graduation', 'party'], document: invitationGraduation },
+  { ...advertHiring, id: 'advert-were-hiring', name: "We're Hiring — LinkedIn Post", description: 'Bold square hiring advert with a clear apply button.', category: 'marketing', format: 'linkedin-post', tags: ['advert', 'hiring', 'linkedin'], document: advertHiring },
 ];
 
 export function getTemplate(id: string): DesignTemplate | undefined {

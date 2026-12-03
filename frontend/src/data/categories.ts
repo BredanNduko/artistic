@@ -26,6 +26,11 @@ export const CATEGORIES: TemplateCategory[] = [
   { id: 'marketing', label: 'Marketing', description: 'Promotions, launches and campaigns', accent: '#e11d48', icon: 'TrendingUp' },
   { id: 'real-estate', label: 'Real Estate', description: 'Listings, open houses and agents', accent: '#0369a1', icon: 'Home' },
   { id: 'technology', label: 'Technology', description: 'Product, SaaS and developer themes', accent: '#6d28d9', icon: 'Cpu' },
+  { id: 'flyers', label: 'Flyers', description: 'Print-ready A5 flyers and handouts', accent: '#16a34a', icon: 'FileText' },
+  { id: 'invitations', label: 'Invitations', description: 'Parties, graduations and ceremonies', accent: '#c026d3', icon: 'Mail' },
+  { id: 'business-cards', label: 'Business Cards', description: 'Standard 89 × 51 mm cards', accent: '#334155', icon: 'IdCard' },
+  { id: 'certificates', label: 'Certificates', description: 'Awards, completion and recognition', accent: '#a16207', icon: 'Award' },
+  { id: 'presentations', label: 'Presentations', description: '16:9 title and section slides', accent: '#2563eb', icon: 'MonitorPlay' },
 ];
 
 export function getCategory(id: string | undefined): TemplateCategory | undefined {

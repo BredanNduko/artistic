@@ -33,7 +33,7 @@ export const FORMATS: DesignFormat[] = [
   { id: 'flyer-a5', label: 'Flyer A5', width: 1748, height: 2480, group: 'print', hint: '148 × 210 mm', dpi: 300 },
   { id: 'business-card', label: 'Business Card', width: 1050, height: 600, group: 'print', hint: '89 × 51 mm', dpi: 300 },
   { id: 'presentation-16-9', label: 'Presentation', width: 1920, height: 1080, group: 'web', hint: '16:9 slide' },
-  { id: 'certificate', label: 'Certificate', width: 2480, height: 3508, group: 'print', hint: 'A4 landscape print', dpi: 300 },
+  { id: 'certificate', label: 'Certificate', width: 3508, height: 2480, group: 'print', hint: 'A4 landscape · 297 × 210 mm', dpi: 300 },
   { id: 'custom', label: 'Custom size', width: 1080, height: 1080, group: 'web', hint: 'Set your own dimensions' },
 ];
 
