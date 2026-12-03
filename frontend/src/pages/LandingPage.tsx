@@ -46,7 +46,7 @@ const AI_ROADMAP = [
   { icon: Zap, title: 'Intelligent resize', body: 'Convert a poster to a story and elements reflow into the new safe area automatically.', status: 'Live (local)' },
   { icon: Type, title: 'Copywriting', body: 'Headlines, subtitles, descriptions, calls to action and captions in a chosen tone.', status: 'Live (local)' },
   { icon: Layers, title: 'Design assistant', body: 'Contrast, hierarchy, safe-margin and crowding checks computed from your real geometry.', status: 'Live (local)' },
-  { icon: Palette, title: 'Model-backed generation', body: 'Connect a provider on the backend for true image and design generation.', status: 'Coming soon' },
+  { icon: Palette, title: 'Model-backed generation', body: 'Run the Python backend with a Gemini key and every AI feature switches to real model output — the key never reaches the browser.', status: 'Live (Gemini)' },
 ];
 
 /* ------------------------------------------------------------------ */
