@@ -151,7 +151,7 @@ function ImageNode({
     draggable: interactive && !el.locked,
     onMouseEnter: () => handlers.onHover(el.id),
     onMouseLeave: () => handlers.onHover(null),
-    onMouseDown: (event: Konva.KonvaEventObject<MouseEvent>) => {
+    onPointerDown: (event: Konva.KonvaEventObject<PointerEvent>) => {
       event.cancelBubble = true;
       handlers.onSelect(el.id, event.evt.shiftKey || event.evt.metaKey);
     },
@@ -160,6 +160,7 @@ function ImageNode({
       handlers.onDragMove(el.id, event.target),
     onDragEnd: (event: Konva.KonvaEventObject<DragEvent>) => handlers.onDragEnd(el.id, event.target),
     onDblClick: () => handlers.onDoubleClick(el.id),
+    onDblTap: () => handlers.onDoubleClick(el.id),
     onContextMenu: (event: Konva.KonvaEventObject<PointerEvent>) => {
       event.evt.preventDefault();
       handlers.onContextMenu(el.id, event.evt.clientX, event.evt.clientY);
@@ -232,7 +233,7 @@ function ShapeNode({
     draggable: interactive && !el.locked,
     onMouseEnter: () => handlers.onHover(el.id),
     onMouseLeave: () => handlers.onHover(null),
-    onMouseDown: (event: Konva.KonvaEventObject<MouseEvent>) => {
+    onPointerDown: (event: Konva.KonvaEventObject<PointerEvent>) => {
       event.cancelBubble = true;
       handlers.onSelect(el.id, event.evt.shiftKey || event.evt.metaKey);
     },
@@ -241,6 +242,7 @@ function ShapeNode({
       handlers.onDragMove(el.id, event.target),
     onDragEnd: (event: Konva.KonvaEventObject<DragEvent>) => handlers.onDragEnd(el.id, event.target),
     onDblClick: () => handlers.onDoubleClick(el.id),
+    onDblTap: () => handlers.onDoubleClick(el.id),
     onContextMenu: (event: Konva.KonvaEventObject<PointerEvent>) => {
       event.evt.preventDefault();
       handlers.onContextMenu(el.id, event.evt.clientX, event.evt.clientY);
@@ -419,7 +421,7 @@ function TextNode({
       {...shadowProps(el)}
       onMouseEnter={() => handlers.onHover(el.id)}
       onMouseLeave={() => handlers.onHover(null)}
-      onMouseDown={(event: Konva.KonvaEventObject<MouseEvent>) => {
+      onPointerDown={(event: Konva.KonvaEventObject<PointerEvent>) => {
         event.cancelBubble = true;
         handlers.onSelect(el.id, event.evt.shiftKey || event.evt.metaKey);
       }}
@@ -431,6 +433,7 @@ function TextNode({
         handlers.onDragEnd(el.id, event.target)
       }
       onDblClick={() => handlers.onDoubleClick(el.id)}
+      onDblTap={() => handlers.onDoubleClick(el.id)}
       onContextMenu={(event: Konva.KonvaEventObject<PointerEvent>) => {
         event.evt.preventDefault();
         handlers.onContextMenu(el.id, event.evt.clientX, event.evt.clientY);
@@ -468,7 +471,7 @@ function LineNode({
       {...shadowProps(el)}
       onMouseEnter={() => handlers.onHover(el.id)}
       onMouseLeave={() => handlers.onHover(null)}
-      onMouseDown={(event: Konva.KonvaEventObject<MouseEvent>) => {
+      onPointerDown={(event: Konva.KonvaEventObject<PointerEvent>) => {
         event.cancelBubble = true;
         handlers.onSelect(el.id, event.evt.shiftKey || event.evt.metaKey);
       }}
@@ -493,7 +496,7 @@ function GroupNode({ el, ...rest }: NodeProps & { el: GroupElement }) {
       draggable={rest.interactive && !el.locked}
       onMouseEnter={() => rest.onHover(el.id)}
       onMouseLeave={() => rest.onHover(null)}
-      onMouseDown={(event: Konva.KonvaEventObject<MouseEvent>) => {
+      onPointerDown={(event: Konva.KonvaEventObject<PointerEvent>) => {
         event.cancelBubble = true;
         rest.onSelect(el.id, event.evt.shiftKey || event.evt.metaKey);
       }}
@@ -750,7 +753,7 @@ export function EditorCanvas() {
   }, []);
 
   /* ---- panning on empty canvas ------------------------------- */
-  const handleStageMouseDown = (event: Konva.KonvaEventObject<MouseEvent>) => {
+  const handleStagePointerDown = (event: Konva.KonvaEventObject<PointerEvent>) => {
     setContextMenu(null);
     const isBackground = event.target === event.target.getStage();
     if (isBackground) {
@@ -765,7 +768,7 @@ export function EditorCanvas() {
     }
   };
 
-  const handleStageMouseMove = (event: Konva.KonvaEventObject<MouseEvent>) => {
+  const handleStagePointerMove = (event: Konva.KonvaEventObject<PointerEvent>) => {
     const state = panState.current;
     if (!state?.active) return;
     const ui = useUIStore.getState();
@@ -775,7 +778,7 @@ export function EditorCanvas() {
     });
   };
 
-  const handleStageMouseUp = () => {
+  const handleStagePointerUp = () => {
     panState.current = null;
   };
 
@@ -854,11 +857,11 @@ export function EditorCanvas() {
           scaleY={scale}
           x={offset.x}
           y={offset.y}
-          onMouseDown={handleStageMouseDown}
-          onMouseMove={handleStageMouseMove}
-          onMouseUp={handleStageMouseUp}
+          onPointerDown={handleStagePointerDown}
+          onPointerMove={handleStagePointerMove}
+          onPointerUp={handleStagePointerUp}
           onWheel={handleWheel}
-          style={{ cursor: panState.current?.active ? 'grabbing' : 'default' }}
+          style={{ cursor: panState.current?.active ? 'grabbing' : 'default', touchAction: 'none' }}
         >
           <Layer>
             {/* canvas surface + shadow */}

@@ -82,7 +82,7 @@ export function TemplateCard({
     >
       <div className="relative p-2">
         <TemplatePreview document={template.document} maxSize={420} />
-        <div className="pointer-events-none absolute inset-2 flex items-end justify-center gap-1.5 rounded-lg bg-gradient-to-t from-black/70 via-black/10 to-transparent p-3 opacity-0 transition-opacity group-hover:opacity-100">
+        <div className="pointer-events-none absolute inset-2 flex flex-wrap content-end items-end justify-center gap-1.5 rounded-lg bg-gradient-to-t from-black/70 via-black/10 to-transparent p-3 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100">
           {onUse && (
             <Button size="sm" className="pointer-events-auto" onClick={() => onUse(template)}>
               <Wand2 /> Use template

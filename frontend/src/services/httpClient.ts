@@ -18,7 +18,7 @@ export interface ApiConfig {
 export const apiConfig: ApiConfig = {
   // `null` means "no backend configured yet" — every service falls back to its
   // local implementation. Set VITE_API_BASE_URL to switch to a real server.
-  baseUrl: (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? null,
+  baseUrl: __DEMO__ ? null : ((import.meta.env.VITE_API_BASE_URL as string | undefined) || null),
   getAccessToken: () => {
     try {
       return window.localStorage.getItem('designforge:access-token');

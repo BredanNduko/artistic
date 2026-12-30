@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Link, Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from '@/components/common/AppShell';
 import { Toaster } from '@/components/common/Toaster';
 import LandingPage from '@/pages/LandingPage';
@@ -47,12 +47,12 @@ function NotFound() {
       <p className="text-sm text-ink-soft">
         The link may be out of date, or the design you were looking for has been deleted.
       </p>
-      <a
-        href="/"
+      <Link
+        to="/"
         className="rounded-md bg-brand px-4 py-2 text-sm font-medium text-brand-ink transition-opacity hover:opacity-90"
       >
         Back to the home page
-      </a>
+      </Link>
     </div>
   );
 }

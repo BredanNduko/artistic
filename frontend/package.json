@@ -1,13 +1,15 @@
 {
   "name": "designforge",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "dev:demo": "vite --mode demo",
+    "build:demo": "tsc -b && vite build --mode demo"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.23",

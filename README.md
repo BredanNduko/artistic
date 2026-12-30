@@ -3,6 +3,8 @@
 A browser-based design tool: pick a template, edit it on an infinite canvas, and use AI to
 generate designs, reflow them between formats, and write copy.
 
+**Try it:** https://bredan-nduko.vercel.app/demo/designforge/ (runs in your browser, nothing to sign up for)
+
 Two pieces:
 
 | Folder | What it is | Runs on |

@@ -3,7 +3,7 @@
  */
 
 import { useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { LayoutTemplate, Search, SlidersHorizontal, Sparkles, X } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -92,7 +92,7 @@ export default function TemplatesPage() {
           </p>
         </div>
         <Button asChild>
-          <a href="/new">Start blank</a>
+          <Link to="/new">Start blank</Link>
         </Button>
       </header>
 

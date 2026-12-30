@@ -3,7 +3,10 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { fileURLToPath, URL } from 'node:url';
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  // The demo runs with no server and can sit in any folder.
+  base: mode === 'demo' ? './' : '/',
+  define: { __DEMO__: JSON.stringify(mode === 'demo') },
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
@@ -15,6 +18,7 @@ export default defineConfig({
     host: true,
   },
   build: {
+    outDir: mode === 'demo' ? 'dist-demo' : 'dist',
     // Konva is a large single dependency; keep the warning threshold realistic
     // and split the heavy canvas code so the landing page stays fast.
     chunkSizeWarningLimit: 1200,
@@ -32,4 +36,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));

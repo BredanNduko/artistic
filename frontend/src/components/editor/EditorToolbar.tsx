@@ -86,7 +86,7 @@ export function EditorToolbar() {
   });
 
   return (
-    <header className="flex h-12 shrink-0 items-center gap-2 border-b border-line bg-surface px-3">
+    <header className="flex h-12 shrink-0 items-center gap-1 sm:gap-2 border-b border-line bg-surface px-3">
       <Link to="/" className="mr-1 flex items-center gap-2" title="Back to home">
         <Logo className="size-6" />
       </Link>
@@ -215,12 +215,16 @@ export function EditorToolbar() {
             if (event.key === 'Enter') event.currentTarget.blur();
           }}
           aria-label="Design name"
-          className="min-w-0 max-w-[16rem] truncate rounded-md border border-transparent bg-transparent px-2 py-1 text-center text-sm font-medium text-ink outline-none transition-colors hover:border-line focus:border-brand focus:bg-surface"
+          className="w-full min-w-0 max-w-[16rem] truncate rounded-md border border-transparent bg-transparent px-2 py-1 text-center text-sm font-medium text-ink outline-none transition-colors hover:border-line focus:border-brand focus:bg-surface"
         />
         <span className="hidden shrink-0 text-[11px] text-ink-muted sm:inline">
           {document.width} × {document.height}
         </span>
-        {dirty && <Badge variant="warning">Unsaved</Badge>}
+        {dirty && (
+          <Badge variant="warning" className="hidden sm:inline-flex">
+            Unsaved
+          </Badge>
+        )}
         {saving && <Loader2 className="size-3.5 animate-spin text-ink-muted" />}
       </div>
 
@@ -250,36 +254,39 @@ export function EditorToolbar() {
 
         <div className="mx-1 hidden h-5 w-px bg-line sm:block" />
 
-        <Hint label="Snapping" shortcut="Magnet">
-          <Button
-            variant={snapEnabled ? 'subtle' : 'ghost'}
-            size="icon-sm"
-            onClick={() => useUIStore.getState().toggleSnap()}
-            aria-label="Toggle snapping"
-          >
-            <Magnet />
-          </Button>
-        </Hint>
-        <Hint label="Grid">
-          <Button
-            variant={gridVisible ? 'subtle' : 'ghost'}
-            size="icon-sm"
-            onClick={() => useUIStore.getState().toggleGrid()}
-            aria-label="Toggle grid"
-          >
-            <Grid3x3 />
-          </Button>
-        </Hint>
-        <Hint label="Rulers">
-          <Button
-            variant={rulersVisible ? 'subtle' : 'ghost'}
-            size="icon-sm"
-            onClick={() => useUIStore.getState().toggleRulers()}
-            aria-label="Toggle rulers"
-          >
-            <Ruler />
-          </Button>
-        </Hint>
+        {/* On small screens these live in the zoom bar on the canvas. */}
+        <div className="hidden items-center gap-1 md:flex">
+          <Hint label="Snapping" shortcut="Magnet">
+            <Button
+              variant={snapEnabled ? 'subtle' : 'ghost'}
+              size="icon-sm"
+              onClick={() => useUIStore.getState().toggleSnap()}
+              aria-label="Toggle snapping"
+            >
+              <Magnet />
+            </Button>
+          </Hint>
+          <Hint label="Grid">
+            <Button
+              variant={gridVisible ? 'subtle' : 'ghost'}
+              size="icon-sm"
+              onClick={() => useUIStore.getState().toggleGrid()}
+              aria-label="Toggle grid"
+            >
+              <Grid3x3 />
+            </Button>
+          </Hint>
+          <Hint label="Rulers">
+            <Button
+              variant={rulersVisible ? 'subtle' : 'ghost'}
+              size="icon-sm"
+              onClick={() => useUIStore.getState().toggleRulers()}
+              aria-label="Toggle rulers"
+            >
+              <Ruler />
+            </Button>
+          </Hint>
+        </div>
 
         {primary && (
           <>

@@ -19,6 +19,7 @@ import { Logo } from './Logo';
 import { Button } from '@/components/ui/button';
 import { Toaster } from './Toaster';
 import { useUIStore, useUserStore } from '@/stores';
+import { isBackendConfigured } from '@/services/httpClient';
 import { cn } from '@/lib/utils';
 
 const NAV = [
@@ -102,9 +103,12 @@ export function AppShell() {
                 {(user.name || user.email || '?').slice(0, 1).toUpperCase()}
               </span>
             ) : (
-              <Button variant="outline" size="sm" asChild>
-                <Link to="/settings">Sign in</Link>
-              </Button>
+              // Without a backend there are no accounts. Designs are kept in the browser.
+              isBackendConfigured() && (
+                <Button variant="outline" size="sm" asChild>
+                  <Link to="/settings">Sign in</Link>
+                </Button>
+              )
             )}
           </div>
         </div>

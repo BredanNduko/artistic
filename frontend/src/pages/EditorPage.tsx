@@ -6,9 +6,9 @@
  *   /editor/:id                 load a saved design by id
  */
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { AlertTriangle, ChevronLeft, Loader2, PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen, Sparkles, Layers, SlidersHorizontal } from 'lucide-react';
+import { AlertTriangle, ChevronLeft, Loader2, Plus, Sparkles, Layers, SlidersHorizontal } from 'lucide-react';
 import { EditorCanvas } from '@/components/editor/EditorCanvas';
 import { EditorToolbar } from '@/components/editor/EditorToolbar';
 import { EditorDialogs } from '@/components/editor/EditorDialogs';
@@ -28,6 +28,36 @@ import { blankDocument, useEditorStore, useProjectStore, useUIStore, useUserStor
 import { templateService } from '@/services';
 import { cn } from '@/lib/utils';
 
+/** Below the large breakpoint a panel takes the lower half and the canvas refits above it. */
+const MOBILE_PANEL = 'max-lg:order-last max-lg:h-1/2 max-lg:w-full max-lg:border-t';
+
+function MobileTab({
+  icon,
+  label,
+  active,
+  onClick,
+}: {
+  icon: ReactNode;
+  label: string;
+  active: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={active}
+      className={cn(
+        'flex h-14 flex-col items-center justify-center gap-1 text-[11px] font-medium [&_svg]:size-5',
+        active ? 'text-brand' : 'text-ink-soft',
+      )}
+    >
+      {icon}
+      {label}
+    </button>
+  );
+}
+
 export default function EditorPage() {
   useTheme();
   useEditorShortcuts();
@@ -46,8 +76,9 @@ export default function EditorPage() {
   const rightPanelOpen = useUIStore((s) => s.rightPanelOpen);
   const rightTab = useUIStore((s) => s.rightTab);
   const setRightTab = useUIStore((s) => s.setRightTab);
-  const toggleLeftPanel = useUIStore((s) => s.toggleLeftPanel);
-  const toggleRightPanel = useUIStore((s) => s.toggleRightPanel);
+  // On small screens one panel at a time opens below the canvas.
+  const mobilePanel = useUIStore((s) => s.mobilePanel);
+  const setMobilePanel = useUIStore((s) => s.setMobilePanel);
   const requestFit = useUIStore((s) => s.requestFit);
   const pushToast = useUIStore((s) => s.pushToast);
 
@@ -135,26 +166,25 @@ export default function EditorPage() {
       <div className="flex h-full flex-col overflow-hidden bg-canvas">
         <EditorToolbar />
 
-        <div className="flex min-h-0 flex-1">
+        <div className="flex min-h-0 flex-1 max-lg:flex-col">
           {/* ---------------- left panel ---------------- */}
           <aside
             className={cn(
-              'relative flex shrink-0 flex-col border-r border-line bg-surface transition-[width] duration-200',
-              leftPanelOpen ? 'w-72' : 'w-0 overflow-hidden border-r-0',
-              'max-lg:absolute max-lg:inset-y-12 max-lg:left-0 max-lg:z-30 max-lg:w-72 max-lg:shadow-[var(--shadow-float)]',
+              'relative flex shrink-0 flex-col border-line bg-surface lg:border-r lg:transition-[width] lg:duration-200',
+              leftPanelOpen ? 'lg:w-72' : 'lg:w-0 lg:overflow-hidden lg:border-r-0',
+              mobilePanel === 'left' ? MOBILE_PANEL : 'max-lg:hidden',
             )}
-            aria-hidden={!leftPanelOpen}
           >
-            {leftPanelOpen && <LeftPanel />}
+            {(leftPanelOpen || mobilePanel === 'left') && <LeftPanel />}
           </aside>
 
           {/* ---------------- canvas ---------------- */}
-          <div className="relative min-w-0 flex-1">
+          <div className="relative min-h-0 min-w-0 flex-1">
             <EditorCanvas />
 
             <ZoomControls className="absolute bottom-4 left-4" />
 
-            <div className="pointer-events-none absolute bottom-4 right-4 flex flex-col items-end gap-2">
+            <div className="pointer-events-none absolute bottom-4 right-4 flex flex-col max-lg:hidden items-end gap-2">
               <span className="pointer-events-none rounded-full border border-line bg-surface/95 px-3 py-1 font-mono text-[10px] text-ink-muted backdrop-blur">
                 {documentId}
               </span>
@@ -164,19 +194,18 @@ export default function EditorPage() {
           {/* ---------------- right panel ---------------- */}
           <aside
             className={cn(
-              'flex shrink-0 flex-col border-l border-line bg-surface transition-[width] duration-200',
-              rightPanelOpen ? 'w-80' : 'w-0 overflow-hidden border-l-0',
-              'max-lg:absolute max-lg:inset-y-12 max-lg:right-0 max-lg:z-30 max-lg:w-80 max-lg:shadow-[var(--shadow-float)]',
+              'flex shrink-0 flex-col border-line bg-surface lg:border-l lg:transition-[width] lg:duration-200',
+              rightPanelOpen ? 'lg:w-80' : 'lg:w-0 lg:overflow-hidden lg:border-l-0',
+              mobilePanel === 'right' ? MOBILE_PANEL : 'max-lg:hidden',
             )}
-            aria-hidden={!rightPanelOpen}
           >
-            {rightPanelOpen && (
+            {(rightPanelOpen || mobilePanel === 'right') && (
               <Tabs
                 value={rightTab}
                 onValueChange={(value) => setRightTab(value as typeof rightTab)}
                 className="flex h-full min-h-0 flex-col"
               >
-                <div className="border-b border-line px-2 py-2">
+                <div className="border-b border-line px-2 py-2 max-lg:hidden">
                   <TabsList className="w-full">
                     <TabsTrigger value="properties" className="flex-1">
                       <SlidersHorizontal /> Properties
@@ -205,26 +234,33 @@ export default function EditorPage() {
           </aside>
         </div>
 
-        {/* panel toggles — always reachable, including on small screens */}
-        <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2">
-          <div className="hidden">
-            <Button variant="outline" size="icon-sm" onClick={toggleLeftPanel}>
-              {leftPanelOpen ? <PanelLeftClose /> : <PanelLeftOpen />}
-            </Button>
-            <Button variant="outline" size="icon-sm" onClick={toggleRightPanel}>
-              {rightPanelOpen ? <PanelRightClose /> : <PanelRightOpen />}
-            </Button>
-          </div>
-        </div>
-
-        <div className="absolute left-3 top-14 z-20 flex flex-col gap-1 lg:hidden">
-          <Button variant="outline" size="icon-sm" onClick={toggleLeftPanel} aria-label="Toggle left panel">
-            {leftPanelOpen ? <PanelLeftClose /> : <PanelLeftOpen />}
-          </Button>
-          <Button variant="outline" size="icon-sm" onClick={toggleRightPanel} aria-label="Toggle right panel">
-            {rightPanelOpen ? <PanelRightClose /> : <PanelRightOpen />}
-          </Button>
-        </div>
+        {/* ---------------- small screens: choose a panel ---------------- */}
+        <nav aria-label="Editor panels" className="grid shrink-0 grid-cols-4 border-t border-line bg-surface lg:hidden">
+          <MobileTab
+            icon={<Plus />}
+            label="Add"
+            active={mobilePanel === 'left'}
+            onClick={() => setMobilePanel(mobilePanel === 'left' ? 'none' : 'left')}
+          />
+          {(
+            [
+              ['properties', 'Edit', <SlidersHorizontal key="properties" />],
+              ['layers', 'Layers', <Layers key="layers" />],
+              ['assistant', 'Assistant', <Sparkles key="assistant" />],
+            ] as const
+          ).map(([tab, label, icon]) => {
+            const active = mobilePanel === 'right' && rightTab === tab;
+            return (
+              <MobileTab
+                key={tab}
+                icon={icon}
+                label={label}
+                active={active}
+                onClick={() => (active ? setMobilePanel('none') : setRightTab(tab))}
+              />
+            );
+          })}
+        </nav>
 
         <EditorDialogs />
         <Toaster />
